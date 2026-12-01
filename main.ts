@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
@@ -10,4 +10,12 @@ if (size < 1 || size > 159) {
   throw new Error(`entry must be 1-159 bytes, got ${size}`);
 }
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+const outPath = join(outDir, "entry.txt");
+writeFileSync(outPath, LINE, "utf8");
+const written = readFileSync(outPath, "utf8");
+if (written !== LINE) {
+  throw new Error("entry.txt does not match the winning line");
+}
+if (written.length === 0) {
+  throw new Error("entry.txt is empty");
+}
